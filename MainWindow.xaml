@@ -1,0 +1,319 @@
+<Window x:Class="OtoClip.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="OtoClip"
+        Width="920"
+        Height="680"
+        MinWidth="820"
+        MinHeight="600"
+        Icon="Assets/otoclip-icon.ico"
+        Background="#0E1726"
+        FontFamily="Yu Gothic UI"
+        Foreground="#F6FAFF">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="#162235" />
+        <SolidColorBrush x:Key="PanelBrushSoft" Color="#111D2E" />
+        <SolidColorBrush x:Key="BorderBrushSoft" Color="#2A3C56" />
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#34D7E8" />
+        <SolidColorBrush x:Key="DangerBrush" Color="#FF5E73" />
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#9FB1C9" />
+
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Foreground" Value="#F6FAFF" />
+            <Setter Property="Background" Value="#20314A" />
+            <Setter Property="BorderBrush" Value="#36506F" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#29405F" />
+                                <Setter Property="BorderBrush" Value="#4A6C91" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RecordButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Width" Value="196" />
+            <Setter Property="Height" Value="196" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="#18BBD0" />
+            <Setter Property="BorderBrush" Value="#75F2FF" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Ellipse Fill="{TemplateBinding Background}"
+                                     Stroke="{TemplateBinding BorderBrush}"
+                                     StrokeThickness="{TemplateBinding BorderThickness}" />
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#3DE3F1" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#109CAD" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#F6FAFF" />
+            <Setter Property="Margin" Value="0,0,18,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Foreground" Value="#F6FAFF" />
+            <Setter Property="Background" Value="#0D1725" />
+            <Setter Property="BorderBrush" Value="#2A3C56" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CaretBrush" Value="#34D7E8" />
+            <Setter Property="IsReadOnly" Value="True" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,22">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                <Image Width="46" Height="46" Source="Assets/otoclip-icon.png" Margin="0,0,12,0" />
+                <StackPanel>
+                    <TextBlock Text="OtoClip" FontSize="28" FontWeight="Bold" />
+                    <TextBlock Text="PCの音を、パチンと留める。" Foreground="{StaticResource TextMutedBrush}" FontSize="13" />
+                </StackPanel>
+            </StackPanel>
+            <Border DockPanel.Dock="Right"
+                    Background="{StaticResource PanelBrushSoft}"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12,8"
+                    VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="RecordingLamp"
+                             Width="12"
+                             Height="12"
+                             Fill="#47566A"
+                             Margin="0,0,8,0" />
+                    <TextBlock x:Name="StatusText"
+                               Text="待機中"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontWeight="SemiBold" />
+                </StackPanel>
+            </Border>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340" />
+                <ColumnDefinition Width="24" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="26">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button x:Name="RecordButton"
+                            Click="RecordButton_Click"
+                            Style="{StaticResource RecordButtonStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock x:Name="RecordGlyph"
+                                       Text="●"
+                                       FontSize="46"
+                                       HorizontalAlignment="Center"
+                                       Foreground="#08202A" />
+                            <TextBlock x:Name="RecordButtonText"
+                                       Text="録音開始"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       Foreground="#08202A" />
+                        </StackPanel>
+                    </Button>
+                    <TextBlock x:Name="ElapsedText"
+                               Text="00:00:00"
+                               FontSize="46"
+                               FontWeight="Bold"
+                               TextAlignment="Center"
+                               Margin="0,30,0,4" />
+                    <TextBlock Text="WAV"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="18" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrushSoft}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="設定" FontSize="18" FontWeight="Bold" Margin="0,0,0,16" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <CheckBox x:Name="SystemAudioCheckBox"
+                                      Content="システム音声"
+                                      IsChecked="True"
+                                      Checked="AudioSourceCheckBox_Changed"
+                                      Unchecked="AudioSourceCheckBox_Changed" />
+                            <CheckBox x:Name="MicrophoneCheckBox"
+                                      Content="マイク音声"
+                                      IsEnabled="False" />
+                        </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="SaveFolderTextBox" Grid.Column="0" />
+                            <Button Grid.Column="2"
+                                    Content="保存先"
+                                    Click="ChooseFolderButton_Click" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2"
+                        Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrushSoft}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                            <TextBlock Text="録音履歴"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       DockPanel.Dock="Left" />
+                            <TextBlock x:Name="HistoryCountText"
+                                       Text="0 件"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       FontWeight="SemiBold"
+                                       DockPanel.Dock="Right" />
+                        </DockPanel>
+                        <ListView x:Name="HistoryListView"
+                                  Grid.Row="1"
+                                  ItemsSource="{Binding Recordings}"
+                                  SelectionChanged="HistoryListView_SelectionChanged"
+                                  Background="#0D1725"
+                                  BorderBrush="#2A3C56"
+                                  Foreground="#F6FAFF"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="Margin" Value="0,0,0,4" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="10,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="110" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding FileName}"
+                                                       FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding CreatedAtDisplay}"
+                                                       Foreground="#9FB1C9"
+                                                       FontSize="12"
+                                                       Margin="0,3,0,0" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding SizeDisplay}"
+                                                   Foreground="#9FB1C9"
+                                                   FontWeight="SemiBold"
+                                                   HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <Grid Grid.Row="2" Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="OpenFileButton"
+                                    Grid.Column="0"
+                                    Content="ファイルを開く"
+                                    Click="OpenFileButton_Click"
+                                    IsEnabled="False" />
+                            <Button Grid.Column="2"
+                                    Content="フォルダを開く"
+                                    Click="OpenFolderButton_Click" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <TextBlock Grid.Row="2"
+                   Text="録音はボタン操作時のみ開始され、ファイルは選択したローカルフォルダに保存されます。"
+                   Foreground="{StaticResource TextMutedBrush}"
+                   Margin="0,18,0,0" />
+    </Grid>
+</Window>
